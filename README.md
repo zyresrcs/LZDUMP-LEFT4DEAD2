@@ -90,15 +90,15 @@ Offsets are tied to the game build recorded in the report. After a game update, 
 <div align="center">
 
   <a href="https://discord.com/invite/cs7Jhuqaxd">
-    <img src="icons-ignore-for-readme/ic--baseline-discord.png" width="35" height="35" alt="Discord">
+    <img src="ic--baseline-discord.png" width="35" height="35" alt="Discord">
   </a>
   &nbsp;
   <a href="https://github.com/zyresrcs">
-    <img src="icons-ignore-for-readme/mdi--github.png" width="35" height="35" alt="GitHub">
+    <img src="mdi--github.png" width="35" height="35" alt="GitHub">
   </a>
   &nbsp;
   <a href="https://www.roblox.com/users/10701483053/profile">
-    <img src="icons-ignore-for-readme/simple-icons--roblox.png" width="35" height="35" alt="Roblox">
+    <img src="simple-icons--roblox.png" width="35" height="35" alt="Roblox">
   </a>
 
 </div>
