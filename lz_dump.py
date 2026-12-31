@@ -705,6 +705,11 @@ def write_outputs(outdir, rep, build, static_data, live):
         json.dump({**live['netvars'], '_src': 'by l8z4'}, open(os.path.join(outdir, 'netvars.json'), 'w'), indent=1)
         json.dump({**live.get('convars', {}), '_src': 'by l8z4'}, open(os.path.join(outdir, 'convars.json'), 'w'), indent=1)
         json.dump({**live.get('interfaces', {}), '_src': 'by l8z4'}, open(os.path.join(outdir, 'interfaces.json'), 'w'), indent=1)
+        try:
+            import lz_extras
+            lz_extras.write_layouts(outdir, live['netvars'])
+        except Exception as e:
+            say('layouts skipped:', e)
     L = [HPP_HEAD]
     nv = live.get('netvars', {})
     L.append('namespace netvars {')
@@ -777,7 +782,12 @@ def main():
     ap.add_argument('--out', default='dump')
     ap.add_argument('--static-only', action='store_true')
     ap.add_argument('--make-sig', nargs=2, metavar=('MODULE', 'RVA'))
+    ap.add_argument('--diff', nargs=2, metavar=('OLD_DIR', 'NEW_DIR'), help='compare two dump folders and write diff.md in the new one')
     a = ap.parse_args()
+    if a.diff:
+        import lz_extras
+        lz_extras.run_diff(a.diff[0], a.diff[1])
+        return
     game = find_game(a.game)
     if a.make_sig:
         files = {m: os.path.join(game, *parts, m) for m, parts in MODULES.items()}

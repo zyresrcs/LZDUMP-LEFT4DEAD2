@@ -19,6 +19,8 @@ Current implemented features include:
 * Full netvar dump (every client class, flattened offsets, class ids).
 * Full ConVar and ConCommand dump, plus `kbutton_t` resolution (`in_jump`, `in_attack`, ...).
 * Entity list, local player, view matrix, and bone data discovery.
+* Class layouts for every client class: `layouts.md` (sorted fields, sizes, gaps) and `structs.hpp` (padded C++ structs).
+* Dump comparison: `--diff OLD NEW` lists what was added, removed or changed between two game builds.
 * Output as `report.md`, `dump.json`, `offsets.hpp`, and separate JSON files.
 
 ---
@@ -39,9 +41,10 @@ python lz_dump.py
 python lz_dump.py --game "D:\Steam\steamapps\common\Left 4 Dead 2" --out dump
 python lz_dump.py --static-only
 python lz_dump.py --make-sig client.dll 0x109A70
+python lz_dump.py --diff dump_old dump_new
 ```
 
-Requires Python 3.8+ on Windows. There are no external dependencies, and the tool only reads memory: it never writes to the game and never injects anything.
+Requires Python 3.12+ on Windows. There are no external dependencies, and the tool only reads memory: it never writes to the game and never injects anything.
 
 ---
 
@@ -55,6 +58,9 @@ Requires Python 3.8+ on Windows. There are no external dependencies, and the too
 | `netvars.json` | Every class and netvar |
 | `convars.json` | Every ConVar |
 | `interfaces.json` | Every interface with instance and vtable RVA |
+| `layouts.md` | Every client class: fields sorted by offset, with type, size and gaps |
+| `structs.hpp` | Padded C++ structs per class (overlapping or unknown-size fields are left as comments) |
+| `diff.md` | Written by `--diff`: build, netvar, signature, convar and interface changes between two dumps |
 
 ---
 
@@ -63,8 +69,8 @@ Requires Python 3.8+ on Windows. There are no external dependencies, and the too
 For upcoming development stages, the following improvements are planned:
 
 * More generated signatures for commonly used functions.
-* Additional class layouts and struct dumps.
-* Support for comparing two dumps to show what changed between game updates.
+* Bit widths for int netvars, so `structs.hpp` can use exact sizes.
+* Diff of the full report (verification column) next to the offsets.
 * General code improvements and performance optimizations.
 
 ---
